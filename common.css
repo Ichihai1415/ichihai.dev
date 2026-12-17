@@ -256,7 +256,7 @@ ins.fill {
 }
 
 summary {
-    font-size: 1.6rem;
+    font-size: 1.2rem;
 }
 
 .font-mincho {
@@ -277,4 +277,22 @@ h3 > a:hover {
 
 .serif {
     font-family: serif;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    border: 1px solid black;
+}
+
+td,
+th {
+    padding: 1px;
+    border: 1px solid gray;
+    text-align: center;
+}
+
+th {
+    border-bottom: 2px solid black;
 }
