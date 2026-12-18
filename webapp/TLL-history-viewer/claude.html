@@ -1,0 +1,725 @@
+<!-- This note was updated on 2025/12/12.
+The template (latest note): https://ichihai.dev/_temp.html
+
+ichihai.dev - (c) 2024 Ichihai1415 All right reserved.
+- ichihai.dev is a personal static website by Ichihai1415.
+- Contact information can be found at https://ichihai.dev/aboutme/links.html. I would recommend contacting me at X (@ProjectS31415_1).
+- ichihai.dev is hosted on Cloudflare Pages. Domain was registered on Cloudflare on 2024/03/01.
+- The repository is on GitHub: https://github.com/Ichihai1415/ichihai.dev
+- This repository is licensed under the MIT License.
+- Some content includes AI-generated content.
+- Some text is machine translated. I'm not good at English so please excuse any mistakes.
+- Data from other sources are under the license of that source.
+- Most of codes are formatted by Prettier.
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::::@@@@@::::::::::::::::::::::::::::@@@@@::::::::::::::::::::::::::::@@@@@:::::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::@@@@@@@@@::::::::::::::::::::::::@@@@@@@@@::::::::::::::::::::::::@@@@@@@@@:::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::@@@@@@@@@::::::::::::::::::::::::@@@@@@@@@::::::::::::::::::::::::@@@@@@@@@:::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::@@@@@@@@@::::::::::::::::::::::::@@@@@@@@@::::::::::::::::::::::::@@@@@@@@@:::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::::@@@@@::oooo::::::::::::::::::::::@@@@@::::::::::::::::::::::oooo::@@@@@:::::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::::::::8::::::oooo:::::::::::::::::8:::::8:::::::::::::::::oooo::::::8:::::::::::::::::::::::::::::::::::
+::::::::::::::::::::::::::::::::::8:::::::::oooo::::::::::::8:::::::8::::::::::::oooo:::::::::8::::::::::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::::::::::8::::::::::::oooo:::::::8:::::::::8:::::::oooo::::::::::::8:::::::::::::::::::::::::::::::::::::
+::::::::::::::::::::::::::::::::::::8:::::::::::::::oooo::8:::::::::::8::oooo:::::::::::::::8::::::::::::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::::::::::::8::::::::::::::::::o8oo:::::::::oo8o::::::::::::::::::8:::::::::::::::::::::::::::::::::::::::
+::::::::::::::::::::::::::::::::::::::8:::::::::::::::::8:::oooo:oooo:::8:::::::::::::::::8::::::::::::::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::::::::::::::8:::::::::::::::8:::::oooooo::::::8:::::::::::::::8:::::::::::::::::::::::::::::::::::::::::
+::::::::::::::::::::::::::::::::::::::::8:::::::::::::8::oooo::::::oooo:::8:::::::::::::8::::::::::::::::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::::::::::::::::8:::::::::::8ooo::::::::::::::oooo8:::::::::::8:::::::::::::::::::::::::::::::::::::::::::
+::::::::::::::::::::::::::::::::::::::::::8:::::oooo8:::::::::::::::::::::::8ooo::::::8::::::::::::::::::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::::::::::::::::::8oooo:::8:::::::::::::::::::::::::8::oooo:8:::::::::::::::::::::::::::::::::::::::::::::
+::::::::::::::::::::::::::::::::::::::::oooo8:::::8:::::::::::::::::::::::::::8:::::8oooo;:::::::::::::::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::::@@@@@::oooo:::::8:::8::::::::::::@@@@@::::::::::::8:::8:::::oooo;:@@@@@:::::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::@@@@@@@@@::::::::::8:8:::::::::::@@@@@@@@@:::::::::::8:8::::::::::@@@@@@@@@:::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::@@@@@@@@@:::::::::::8::::::::::::@@@@@@@@@888888888888888888888888@@@@@@@@@:::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::@@@@@@@@@::::::::::8:8:::::::::::@@@@@@@@@:::::::::::8:8::::::::::@@@@@@@@@:::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::::@@@@@::oooo:::::8:::8::::::::::::@@@@@::::::::::::8:::8:::::::::::@@@@@:::::::::::::::::::::::::::::::
+::::::::::::::::::::::::::::::::::::::::oooo8:::::8:::::::::::::::::::::::::::8:::::8::::::::::::::::::::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::::::::::::::::::8:oooo::8:::::::::::::::::::::::::8:::::::8:::::::::::::::::::::::::::::::::::::::::::::
+::::::::::::::::::::::::::::::::::::::::::8::::::ooo8:::::::::::::::::::::::8:::::::::8::::::::::::::::::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::::::::::::::::8:::::::::::8ooo::::::::::::::::::8:::::::::::8:::::::::::::::::::::::::::::::::::::::::::
+::::::::::::::::::::::::::::::::::::::::8:::::::::::::8::oooo:::::::::::::8:::::::::::::8::::::::::::::::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::::::::::::::8:::::::::::::::8:::::oooo::::::::8:::::::::::::::8:::::::::::::::::::::::::::::::::::::::::
+::::::::::::::::::::::::::::::::::::::8:::::::::::::::::8::::::::oooo:::8:::::::::::::::::8::::::::::::::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::::::::::::8:::::::::::::::::::8:::::::::::oo8o::::::::::::::::::8:::::::::::::::::::::::::::::::::::::::
+::::::::::::::::::::::::::::::::::::8:::::::::::::::::::::8:::::::::::8::oooo:::::::::::::::8::::::::::::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::::::::::8:::::::::::::::::::::::8:::::::::8:::::::oooo::::::::::::8:::::::::::::::::::::::::::::::::::::
+::::::::::::::::::::::::::::::::::8:::::::::::::::::::::::::8:::::::8::::::::::::oooo:::::::::8::::::::::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::::::::8:::::::::::::::::::::::::::8:::::8:::::::::::::::::oooo::::::8:::::::::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::::@@@@@::::::::::::::::::::::::::::@@@@@::::::::::::::::::::::oooo::@@@@@:::::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::@@@@@@@@@::::::::::::::::::::::::@@@@@@@@@::::::::::::::::::::::::@@@@@@@@@:::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::@@@@@@@@@::::::::::::::::::::::::@@@@@@@@@::::::::::::::::::::::::@@@@@@@@@:::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::@@@@@@@@@::::::::::::::::::::::::@@@@@@@@@::::::::::::::::::::::::@@@@@@@@@:::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::::@@@@@::::::::::::::::::::::::::::@@@@@::::::::::::::::::::::::::::@@@@@:::::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+-->
+<!doctype html>
+<html lang="ja-JP">
+    <!-- _temp.html updated: 2026/04/27 -->
+    <head>
+        <!--不変要素-->
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="theme-color" content="#1E3C5A" />
+        <meta name="author" content="Ichihai1415" />
+        <meta
+            name="copyright"
+            content="(c) 2024 Ichihai1415 All right reserved."
+        />
+        <meta property="og:site_name" content="Ichihai1415のウェブサイト" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:site" content="@Ichihai1415" />
+        <meta name="twitter:creator" content="@Ichihai1415" />
+        <!--変えたければ変える要素-->
+        <!--<link rel="icon" href="/icon/favicon.png" />-->
+        <!--毎回変わる要素-->
+        <title>TrainLocationLog.HistoryViewer | webapp | ichihai.dev</title>
+        <meta
+            property="og:title"
+            content="TrainLocationLog.HistoryViewer | webapp | ichihai.dev"
+        />
+        <meta name="description" content="TrainLocationLog.HistoryViewer" />
+        <meta
+            property="og:description"
+            content="TrainLocationLog.HistoryViewer"
+        />
+        <meta property="og:type" content="website" />
+        <meta property="og:image" content="" />
+
+        <script defer src="/js/common.js"></script>
+        <!--必要な場合-->
+        <!--<script defer type="module" src="script.js"></script>-->
+
+        <link rel="stylesheet" href="/common.css" />
+        <style>
+            .tll {
+                --tll-line: rgba(128, 128, 128, 0.28);
+                --tll-soft: rgba(128, 128, 128, 0.08);
+                --tll-hover: rgba(128, 128, 128, 0.14);
+                --tll-accent: #4a7fb5;
+                --tll-btn: #1e3c5a;
+                --tll-radius: 12px;
+            }
+
+            /* 説明 */
+            .tll-note {
+                margin: 1rem 0;
+                padding: 0.8em 1.1em;
+                border-left: 4px solid var(--tll-accent);
+                border-radius: 0 var(--tll-radius) var(--tll-radius) 0;
+                background: var(--tll-soft);
+                font-size: 0.92em;
+                line-height: 1.75;
+            }
+
+            /* 検索フォーム */
+            .tll-search {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 0.6rem 0.9rem;
+                margin: 1.25rem 0;
+                padding: 1rem 1.1rem;
+                border: 1px solid var(--tll-line);
+                border-radius: var(--tll-radius);
+                background: var(--tll-soft);
+            }
+            .tll-search label {
+                font-weight: 600;
+            }
+            .tll-search-row {
+                display: flex;
+                flex: 1 1 260px;
+                gap: 0.5rem;
+            }
+            .tll-search input {
+                flex: 1;
+                min-width: 0;
+                padding: 0.6em 0.85em;
+                font: inherit;
+                border: 1px solid var(--tll-line);
+                border-radius: 8px;
+                transition:
+                    border-color 0.15s,
+                    box-shadow 0.15s;
+            }
+            .tll-search input:focus {
+                outline: none;
+                border-color: var(--tll-accent);
+                box-shadow: 0 0 0 3px rgba(74, 127, 181, 0.3);
+            }
+            .tll-datalink {
+                margin-left: auto;
+                font-size: 0.85em;
+            }
+
+            /* ボタン */
+            .tll-btn {
+                padding: 0.6em 1.5em;
+                font: inherit;
+                font-weight: 600;
+                color: #fff;
+                background: var(--tll-btn);
+                border: 0;
+                border-radius: 8px;
+                cursor: pointer;
+                transition:
+                    filter 0.15s,
+                    transform 0.05s;
+            }
+            .tll-btn:hover {
+                filter: brightness(1.25);
+            }
+            .tll-btn:active {
+                transform: translateY(1px);
+            }
+            .tll-btn:focus-visible {
+                outline: 3px solid var(--tll-accent);
+                outline-offset: 2px;
+            }
+            .tll-btn:disabled {
+                opacity: 0.55;
+                cursor: progress;
+                filter: none;
+            }
+            .tll-btn-sub {
+                padding: 0.35em 0.9em;
+                font: inherit;
+                font-size: 0.85em;
+                color: inherit;
+                background: transparent;
+                border: 1px solid var(--tll-line);
+                border-radius: 999px;
+                cursor: pointer;
+                transition: background 0.15s;
+            }
+            .tll-btn-sub:hover {
+                background: var(--tll-hover);
+            }
+            .tll-btn-sub:focus-visible {
+                outline: 2px solid var(--tll-accent);
+                outline-offset: 2px;
+            }
+
+            /* 状態表示 */
+            .tll-status {
+                margin: 1rem 0;
+                padding: 1.1rem;
+                text-align: center;
+                border: 1px dashed var(--tll-line);
+                border-radius: var(--tll-radius);
+            }
+            .tll-status.is-error {
+                border: 1px solid rgba(217, 83, 79, 0.6);
+                background: rgba(217, 83, 79, 0.1);
+            }
+            .tll-status.is-loading::before {
+                content: "";
+                display: inline-block;
+                width: 1em;
+                height: 1em;
+                margin-right: 0.6em;
+                vertical-align: -0.15em;
+                border: 2px solid var(--tll-line);
+                border-top-color: var(--tll-accent);
+                border-radius: 50%;
+                animation: tll-spin 0.8s linear infinite;
+            }
+            @keyframes tll-spin {
+                to {
+                    transform: rotate(360deg);
+                }
+            }
+
+            /* 結果ヘッダー */
+            .tll-meta {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 0.5rem 0.6rem;
+                margin: 1.5rem 0 0.75rem;
+            }
+            .tll-meta-title {
+                margin-right: 0.25rem;
+                font-size: 1.15em;
+                font-weight: 700;
+            }
+            .tll-chip {
+                padding: 0.2em 0.7em;
+                font-size: 0.8em;
+                font-variant-numeric: tabular-nums;
+                border: 1px solid var(--tll-line);
+                border-radius: 999px;
+                background: var(--tll-soft);
+            }
+            .tll-meta-actions {
+                display: flex;
+                gap: 0.4rem;
+                margin-left: auto;
+            }
+
+            /* 日付ごとのカード */
+            .tll-day {
+                margin: 0.6rem 0;
+                border: 1px solid var(--tll-line);
+                border-radius: var(--tll-radius);
+                overflow: hidden;
+            }
+            .tll-day > summary {
+                display: flex;
+                align-items: center;
+                gap: 0.7em;
+                padding: 0.75em 1em;
+                font-weight: 600;
+                background: var(--tll-soft);
+                cursor: pointer;
+                list-style: none;
+                user-select: none;
+                transition: background 0.15s;
+            }
+            .tll-day > summary::-webkit-details-marker {
+                display: none;
+            }
+            .tll-day > summary::before {
+                content: "";
+                flex: none;
+                width: 0.45em;
+                height: 0.45em;
+                border-right: 2px solid currentColor;
+                border-bottom: 2px solid currentColor;
+                opacity: 0.6;
+                transform: rotate(-45deg);
+                transition: transform 0.15s;
+            }
+            .tll-day[open] > summary::before {
+                transform: rotate(45deg);
+            }
+            .tll-day > summary:hover {
+                background: var(--tll-hover);
+            }
+            .tll-day > summary:focus-visible {
+                outline: 2px solid var(--tll-accent);
+                outline-offset: -2px;
+            }
+            .tll-day-date {
+                font-variant-numeric: tabular-nums;
+            }
+            .tll-day-count {
+                margin-left: auto;
+                font-size: 0.8em;
+                font-weight: 400;
+                opacity: 0.7;
+            }
+
+            /* 表 */
+            .tll-table-wrap {
+                overflow-x: auto;
+            }
+            .tll-day table {
+                width: 100%;
+                min-width: 820px;
+                margin: 0;
+                table-layout: fixed;
+                border-collapse: collapse;
+                border-spacing: 0;
+                font-size: 0.9em;
+                font-variant-numeric: tabular-nums;
+            }
+            .tll-day th:nth-child(1) {
+                width: 21%;
+            }
+            .tll-day th:nth-child(2) {
+                width: 10%;
+            }
+            .tll-day th:nth-child(3) {
+                width: 9%;
+            }
+            .tll-day th:nth-child(4),
+            .tll-day th:nth-child(5) {
+                width: 13%;
+            }
+            .tll-day th:nth-child(6) {
+                width: 8%;
+            }
+            .tll-day th,
+            .tll-day td {
+                box-sizing: border-box;
+                padding: 0.55em 0.8em;
+                text-align: left;
+                vertical-align: top;
+                overflow-wrap: anywhere;
+                border: 0;
+                border-bottom: 1px solid var(--tll-line);
+            }
+            .tll-day th {
+                font-size: 0.78em;
+                font-weight: 600;
+                letter-spacing: 0.03em;
+                color: color-mix(in srgb, currentColor 65%, transparent);
+                background: var(--tll-soft);
+            }
+            .tll-day tbody tr:nth-child(even) {
+                background: var(--tll-soft);
+            }
+            .tll-day tbody tr:hover {
+                background: var(--tll-hover);
+            }
+            .tll-day tbody tr:last-child td {
+                border-bottom: 0;
+            }
+            .tll-day td[data-label="dateTime"] {
+                white-space: nowrap;
+            }
+            .tll-empty {
+                margin: 0;
+                padding: 0.9em 1em;
+                font-size: 0.9em;
+                opacity: 0.6;
+            }
+            .tll-day td:empty::after {
+                content: "–";
+                opacity: 0.35;
+            }
+            .tll-day td.is-ok {
+                opacity: 0.55;
+            }
+            .tll-badge {
+                display: inline-block;
+                padding: 0.1em 0.65em;
+                font-weight: 600;
+                border: 1px solid rgba(217, 119, 6, 0.55);
+                border-radius: 999px;
+                background: rgba(245, 158, 11, 0.2);
+            }
+
+            /* スマホ幅：1行をカード表示にする */
+            @media (max-width: 720px) {
+                .tll-search-row {
+                    flex-basis: 100%;
+                }
+                .tll-datalink,
+                .tll-meta-actions {
+                    margin-left: 0;
+                }
+                .tll-meta-actions {
+                    width: 100%;
+                }
+                .tll-day thead {
+                    display: none;
+                }
+                .tll-day table,
+                .tll-day tbody,
+                .tll-day tr {
+                    display: block;
+                    width: auto;
+                    min-width: 0;
+                }
+                .tll-day tr {
+                    padding: 0.6em 1em;
+                    border-bottom: 1px solid var(--tll-line);
+                }
+                .tll-day tbody tr:last-child {
+                    border-bottom: 0;
+                }
+                .tll-day td,
+                .tll-day td[data-label="other"] {
+                    display: flex;
+                    gap: 0.8em;
+                    min-width: 0;
+                    padding: 0.2em 0;
+                    white-space: normal;
+                    border: 0;
+                }
+                .tll-day td::before {
+                    content: attr(data-label);
+                    flex: 0 0 5.5em;
+                    padding-top: 0.1em;
+                    font-size: 0.85em;
+                    opacity: 0.6;
+                }
+                .tll-day td:empty {
+                    display: none;
+                }
+                .tll-day td[data-label="dateTime"] {
+                    font-weight: 600;
+                }
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                .tll * {
+                    transition: none !important;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <header><!--/js/common.js で追加される--></header>
+        <nav class="go2top"><!--/js/common.js で追加される--></nav>
+        <main class="tll">
+            <div class="common-comment"><!--/js/common.js で追加される--></div>
+            <div class="update-date">2026/12/17作成 2026/12/18更新</div>
+            <h1>TrainLocationLog.HistoryViewer</h1>
+            <p>
+                <a href="index.html" target="_blank">このページ</a
+                >をもとにClaudeに作らせた版です。この部分以外は変えていません。
+            </p>
+            <p class="tll-note">
+                2026/09/13からあります。途中で仕様変更をしています。日付の切り替わりは3時です。データは毎月1日に更新します。
+            </p>
+            <form class="tll-search" id="search-form">
+                <label for="in_TrainNum">列車番号</label>
+                <div class="tll-search-row">
+                    <input
+                        type="text"
+                        id="in_TrainNum"
+                        placeholder="例: 8561"
+                        autocomplete="off"
+                    />
+                    <button type="submit" id="search" class="tll-btn">
+                        取得
+                    </button>
+                </div>
+                <a
+                    class="tll-datalink"
+                    href="https://github.com/Ichihai1415/Data/tree/release/TLL"
+                    target="_blank"
+                    rel="noopener"
+                    >データ一覧 ↗</a
+                >
+            </form>
+            <!--
+                取得後に script が以下の構造を作る
+                div.tll-meta (列車番号・件数・updated・開閉ボタン)
+                details.tll-day > summary + .tll-table-wrap > table (dateTime,company,type,from,to,delay,other)
+            -->
+            <div class="viewer-main" id="viewer-main" aria-live="polite"></div>
+        </main>
+        <footer><!--/js/common.js で追加される--></footer>
+        <script>
+            const DATA_BASE =
+                "https://raw.githubusercontent.com/Ichihai1415/Data/refs/heads/release/TLL/";
+
+            // [表の見出し, JSONのキー]
+            const COLUMNS = [
+                ["dateTime", "DateTime"],
+                ["company", "Company"],
+                ["type", "Type"],
+                ["from", "From"],
+                ["to", "To"],
+                ["delay", "Delay"],
+                ["other", "Other"],
+            ];
+
+            function el(tag, className, text) {
+                const e = document.createElement(tag);
+                if (className) e.className = className;
+                if (text !== undefined && text !== null) e.textContent = text;
+                return e;
+            }
+
+            async function loadGzipText(url) {
+                const response = await fetch(url);
+                if (response.status === 404) throw new Error("NOT_FOUND");
+                if (!response.ok) throw new Error("HTTP " + response.status);
+                const decompressed = response.body.pipeThrough(
+                    new DecompressionStream("gzip"),
+                );
+                return await new Response(decompressed).text();
+            }
+
+            function showStatus(container, message, kind) {
+                container.replaceChildren();
+                const p = el(
+                    "p",
+                    "tll-status" + (kind ? " is-" + kind : ""),
+                    message,
+                );
+                p.setAttribute("role", kind === "error" ? "alert" : "status");
+                container.append(p);
+            }
+
+            // 空欄→"–"、0以下→薄く、それ以外→バッジで強調
+            function delayCell(value, label) {
+                const td = el("td");
+                td.dataset.label = label;
+                const s = String(value ?? "").trim();
+                if (s === "") return td;
+                const n = Number(s);
+                if (Number.isFinite(n) && n <= 0) {
+                    td.className = "is-ok";
+                    td.textContent = s;
+                } else {
+                    td.append(el("span", "tll-badge", s));
+                }
+                return td;
+            }
+
+            function renderDay(dateData, open) {
+                const singles = dateData.SingleDatas || [];
+
+                const details = el("details", "tll-day");
+                details.open = open;
+
+                const summary = el("summary");
+                summary.append(
+                    el("span", "tll-day-date", dateData.Date),
+                    el("span", "tll-day-count", singles.length + "件"),
+                );
+                details.append(summary);
+
+                if (singles.length === 0) {
+                    details.append(el("p", "tll-empty", "記録なし"));
+                    return details;
+                }
+
+                const table = el("table");
+                const thead = el("thead");
+                const trHead = el("tr");
+                COLUMNS.forEach(([label]) =>
+                    trHead.append(el("th", "", label)),
+                );
+                thead.append(trHead);
+                table.append(thead);
+
+                const tbody = el("tbody");
+                singles.forEach((single) => {
+                    const tr = el("tr");
+                    COLUMNS.forEach(([label, key]) => {
+                        if (key === "Delay") {
+                            tr.append(delayCell(single[key], label));
+                            return;
+                        }
+                        const td = el("td", "", single[key] ?? "");
+                        td.dataset.label = label;
+                        tr.append(td);
+                    });
+                    tbody.append(tr);
+                });
+                table.append(tbody);
+
+                const wrap = el("div", "tll-table-wrap");
+                wrap.append(table);
+                details.append(wrap);
+                return details;
+            }
+
+            function render(container, trainNum, data) {
+                container.replaceChildren();
+
+                const days = data.DateDatas || [];
+                if (days.length === 0) {
+                    showStatus(container, "記録がありません。");
+                    return;
+                }
+                const total = days.reduce(
+                    (n, d) => n + (d.SingleDatas || []).length,
+                    0,
+                );
+
+                const meta = el("div", "tll-meta");
+                meta.append(
+                    el("span", "tll-meta-title", "列車 " + trainNum),
+                    el(
+                        "span",
+                        "tll-chip",
+                        days.length + "日分 / " + total + "件",
+                    ),
+                    el("span", "tll-chip", "updated: " + data.CreatedAt),
+                );
+
+                const actions = el("div", "tll-meta-actions");
+                const openAll = el("button", "tll-btn-sub", "すべて開く");
+                const closeAll = el("button", "tll-btn-sub", "すべて閉じる");
+                openAll.type = closeAll.type = "button";
+                const setAll = (open) =>
+                    container
+                        .querySelectorAll("details.tll-day")
+                        .forEach((d) => (d.open = open));
+                openAll.onclick = () => setAll(true);
+                closeAll.onclick = () => setAll(false);
+                actions.append(openAll, closeAll);
+                meta.append(actions);
+                container.append(meta);
+
+                days.forEach((dateData, i) => {
+                    container.append(renderDay(dateData, i === 0));
+                });
+            }
+
+            async function load() {
+                const input = document.getElementById("in_TrainNum");
+                const button = document.getElementById("search");
+                const container = document.getElementById("viewer-main");
+                const trainNum = input.value.trim();
+
+                if (!trainNum) {
+                    showStatus(
+                        container,
+                        "列車番号を入力してください。",
+                        "error",
+                    );
+                    input.focus();
+                    return;
+                }
+
+                button.disabled = true;
+                showStatus(container, "読み込み中…", "loading");
+                try {
+                    const text = await loadGzipText(
+                        DATA_BASE + encodeURIComponent(trainNum) + ".json.gz",
+                    );
+                    render(container, trainNum, JSON.parse(text));
+                } catch (e) {
+                    const message =
+                        e.message === "NOT_FOUND"
+                            ? "列車番号「" +
+                              trainNum +
+                              "」のデータが見つかりませんでした。"
+                            : "エラーが発生しました。" + e;
+                    showStatus(container, message, "error");
+                } finally {
+                    button.disabled = false;
+                }
+            }
+
+            document
+                .getElementById("search-form")
+                .addEventListener("submit", (e) => {
+                    e.preventDefault();
+                    load();
+                });
+        </script>
+        <script defer type="module">
+            //使う場合
+            //import * as ichihai from "/js/ichihai.js";
+        </script>
+    </body>
+</html>
