@@ -118,7 +118,10 @@ ichihai.dev - (c) 2024 Ichihai1415 All right reserved.
             content="LEDマトリクスでいろいろ再現しよう！【ESP32/Arduino】 | blog | ichihai.dev"
         />
         <meta property="og:type" content="website" />
-        <meta property="og:image" content="" />
+        <meta
+            property="og:image"
+            content="https://ichihai.dev/blog/2026/images/1798030130382_th.png"
+        />
 
         <script defer src="/js/common.js"></script>
         <!--必要な場合-->
@@ -132,43 +135,311 @@ ichihai.dev - (c) 2024 Ichihai1415 All right reserved.
         <nav class="go2top"><!--/js/common.js で追加される--></nav>
         <main>
             <div class="common-comment"><!--/js/common.js で追加される--></div>
-            <div class="update-date">2026/12/22作成 2026/12/22更新</div>
+            <div class="update-date">2026/12/23作成 2026/12/23更新</div>
             <h1>LEDマトリクスでいろいろ再現しよう！【ESP32/Arduino】</h1>
             <h2>概要</h2>
             <p>
                 ここでははじめまして、いちはいです。みなさんLED発車標や幕は好きですよね？？？？（幕切れに対する文句は受け付けておりません）
-                LEDマトリクス/LEDマトリックス/マトリクスLED/以下略とは、。
-                ちなみに8x8の小さいものもあり、発車標を作ろうかと思いましたが1色しか表示できないやつだったのとうまくいかないので凍結中です。
+                <b>LEDマトリクス</b
+                >/<b>LEDマトリックス</b>/<b>マトリクスLED</b>/<b>ドットマトリクスLED</b>/<b>（以下略）</b>とは、多くのLEDを格子状に配置したものです。LED発車標やLED方向幕などはこれが使われていると思います。
+                ちなみに8x8の小さいものもあり、発車標を作ろうかと思いましたが1色しか表示できないやつだったのとうまくいかないので凍結中です。これもなかなか苦戦しましたが何とかできました（金大祭に間に合わなかったのは残念）。表示例を最後に載せているのでぜひ。
+            </p>
+
+            <h2>注意</h2>
+            <p>
+                私はこう見えて（？）電子情報通信系の人間ではなく、ほとんどは独学です。適当なことを書いているかもしれませんがご了承ください。<br />
+                ソースコードはAIを結構多用したので割と適当です。<del
+                    >動いてるのでヨシ！</del
+                >
+                一方このページはAIを使っていないのでわかりにくいです。ごめんなさい。
             </p>
 
             <h2>構想</h2>
-            <p>今回は64x32ドットのマトリクスを横に2枚並べ128x32とします。制御は表示処理をマイコン（ESP32）、データ変換・送信をPCとします。Wi-Fiで画像を送り表示させることもできるようです。</p>
+            <p>
+                今回は64x32ドットのマトリクスを横に2枚並べ128x32とします。制御は表示処理をマイコン（ESP32）、データ変換・送信をPCとします。Wi-Fiで画像を送り表示させることもできるようです。
+            </p>
 
             <h2>環境</h2>
-            <p>今回使用したのは以下のものです。Amazonとかで揃えられます。</p>
-            <ul>
-                <li>LEDマトリクス　P4</li>
-                <li>（付属のケーブル類）　</li>
-                <li>マイコン</li>
-                <li>電源</li>
-                <li>ケーブル*</li>
-            </ul>
             <p>
-                *繋げれればなんでもいいのでブレッドボードやユニバーサル基盤で組んでもいいですが、配線が複雑になって面倒です。またノイズが入り表示が乱れる可能性があります（ケーブルも短いほうがいいです）。
-                基盤に全部組んだ後にミスに気付き（後述）、(´・ω・`)だったのでこだわりがなければこれがいいと思います。
+                今回使用したのは以下のものです。Amazonとかで揃えられます。1万円くらい？
             </p>
+            <ul>
+                <li>
+                    <b>LEDマトリクス（P4 64x32 2121 16S JHT2.0）</b><br />
+                    <del
+                        ><a
+                            href="https://www.amazon.co.jp/dp/B0FXX9MZM4"
+                            target="_blank"
+                            >Amazon「EdLana(エナ) 2個 P4 LED スクリーン パネル
+                            モジュール 256x128mm 64x32 ピクセル 1/16 スキャン
+                            屋内 SMD RGB フルカラー P4 LED ディスプレイ パネル
+                            モジュール」</a
+                        ></del
+                    ><ins>（リンク切れ）</ins><br />
+                    適当に安いやつ（2枚で4255円）買ったら消えてて草。Amazonクオリティー。<a
+                        href="https://www.waveshare.com/rgb-matrix-p4-64x32.htm"
+                        target="_blank"
+                        >これかな？</a
+                    >アリエクとかにも転がっているようです。まあちゃんとしたものがちゃんと届くよう祈りましょう()
+                    <b
+                        >64x64などは仕様が少し異なりこのページ通りにはできない可能性があります。</b
+                    >また複数買う場合（特に買い足す場合）、種類の違いに注意してください。例えばP4とP3ではサイズが異なります。
+                </li>
+                <li>
+                    <b>マイコンボード（FREENOVE ESP32 WROOM）</b><br />
+                    <a
+                        href="https://www.amazon.co.jp/dp/B0C9THDPXP"
+                        target="_blank"
+                        >Amazon「Freenove ESP32 開発ボード ESP32 キット（4 MB
+                        フラッシュ）（2パック）」</a
+                    ><br />
+                    たぶん割となんでもいいです。1つでいいです。
+                </li>
+                <li>
+                    <b>スイッチング電源（S-50-5）</b><br />
+                    <a
+                        href="https://www.amazon.co.jp/dp/B0BKPNB5KT"
+                        target="_blank"
+                        >安定化電源 AC 100-240V to DC 5V コンバーター
+                        スイッチング電源 直流電変換器
+                        短絡・過負荷・過電圧保護機能 アルミ製 (10A 50W)</a
+                    ><br />
+                    適当に安いやつ定期。<a
+                        href="https://www.meanwell.com/Upload/PDF/S-50/S-50-spec.pdf"
+                        target="_blank"
+                        >たぶんこれ</a
+                    >。パネルに応じて適切なものを選ぶ必要があります。今回のパネルは1枚で5V4Aのようです。
+                </li>
+                <li>
+                    <b>片プラグ付電源コード</b><br />
+                    例：<a href="https://www.amazon.co.jp/dp/B00FIXSEO8"
+                        >Amazon「エルパ(ELPA) 片プラグ付耐熱コード 配線 補修
+                        電気 125V 12A 2m 1.25m㎡(0.18mm×50芯) NC-20H」</a
+                    >
+                    今回は2ピンソケット？のコードを切って圧着端子をくっつけたものを使用しています。
+                </li>
+                <li>
+                    <b>ジャンパーワイヤー</b>（接続方法に応じたもの）<br />
+                    繋げれればなんでもいいのでブレッドボードやユニバーサル基盤で組んでもいいですが、配線が複雑になって面倒です。またノイズが入り表示が乱れる可能性があります（ケーブルも短いほうがいいです）。
+                    基盤に全部組んだ後にミスに気付き、(´・ω・`)だったのでこだわりがなければこれだけがいいと思います。
+                </li>
+            </ul>
+
+            ソースコードは以下のページからダウンロードできます（Code→Download
+            ZIP）。
+
+            <div>
+                <a
+                    href="https://github.com/Ichihai1415/DotMatrixDataSender"
+                    target="_blank"
+                    ><img
+                        alt="GitHub repository"
+                        src="https://github-readme-stats.vercel.app/api/pin/?username=Ichihai1415&repo=DotMatrixDataSender"
+                /></a>
+            </div>
 
             <h2>やり方</h2>
             <ol>
                 <li>
-                    各ケーブルを接続する<br />
+                    <b>各ケーブルを接続する</b><br />
                     <ul>
-                        <li>PC</li>
+                        <li>PC-マイコンボード-LEDマトリクス(-LEDマトリクス)</li>
+                        <li>コンセント-スイッチング電源-LEDマトリクス</li>
+                        <li>（必要であれば）スイッチング電源-マイコンボード</li>
                     </ul>
+                    <b>電源の扱いには十分注意してください！</b><br />
+                    マイコンボード-LEDマトリクスの接続は下の図を参考にしてください。LEDマトリクスに付属のHUB75のケーブルとマイコンをつなぐと、<b>左右が反転します</b>。これのせいでかなり苦戦しました。おとなしくメス-メスで繋げばよかった。<br />
+                    <img
+                        src="images/led-matrix/HUB75-ESP32.png"
+                        alt="HUB75-ESP32"
+                    /><br />
+                    左:LEDマトリクス側のピンの内容　右:繋ぐ先のESP32のピン（デフォルト）
+                </li>
+                <li>
+                    <b>プログラムを用意する</b><br />
+                    <ul>
+                        <li>
+                            Arduinoライブラリ「Adafruit GFX Library」を
+                            ライブラリーマネージャー（左メニュー）でインストールしてください。また、
+                            <i
+                                >DotMatrixDataSender/ESP32-P3RGB64x32MatrixPanel_fixed</i
+                            >
+                            をライブラリフォルダ
+                            <i
+                                >C:\Users\[UserName]\Documents\Arduino\libraries</i
+                            >
+                            に置いてください（<i>[UserName]</i>は自分の環境に合わせてください。）。
+                        </li>
+                        <li>
+                            マイコンのプログラムは、<i>DotMatrixDataSender/ESP32-P3RGB64x32MatrixPanel_fixed/main/main.ino</i>です。
+                        </li>
+                        <li>
+                            パソコン側のソフトは上のソースコードからVisual
+                            Studioでビルドしてください。<b>ポートの変更が必要な場合があります</b>（<i>Form1.cs</i>の<i
+                                >const string PORT = "COM3";
+                            </i>
+                            の部分）。
+                        </li>
+                    </ul>
+                </li>
+                <li>
+                    <b>パソコンからデータを送信する</b><br />
+                    下の動作例にドット画像データも掲載しています。ここの詳細は今後の更新に合わせREADME.mdに記載する予定なのでそこを参照してください。<br />
+                    現在はForm1（ウィンドウタイトル：DotMatrixDataSender）で画像から専用データ（.bin）に変換[Load]、ドットデータ送信[Send]と参考用の文字画像生成[Draw]ができます。
+                    今後、.binとして保存しない可能性があります。とりあえず現在は画像を変えたら再変換するようにしてください。なお自動入力機能があるので留意してください（例：Loadで生成した.binのパスが右に自動で入る）。<br />
+                    またForm2では複数データを一定時間ごとに切り替えて送信できます。.binのみ可能です。<br />
+                    どちらもテキストボックスにパスを指定してください。エクスプローラーからファイルをドロップすることで自動入力できます。
                 </li>
             </ol>
 
-            <p></p>
+            <h3>補足</h3>
+            <ul>
+                <li>
+                    今後いろいろ増やしますが、このページはあんまり更新しないと思うのでREADME.mdを確認してください。
+                </li>
+                <li>
+                    表示するとなんか基盤と向きが逆に？なります。気にはならないのでそのままにしておきます。
+                </li>
+                <li>
+                    なお、このソースでは128x32専用になっています（編集時点）。<b
+                        >ドットの数が異なる場合それぞれ調整が必要です。特にライブラリはArduinoライブラリフォルダのものにちゃんと変更を適用しましょう（1敗）。</b
+                    >
+                </li>
+            </ul>
+
+            <h2>サンプル画像</h2>
+            背景はベッドです。汚くて申し訳ありません。
+            色味はあんまりちゃんと再現していないのでご了承ください。
+            ドット再現は基本しっかり撮れたもののみ行っていますが一部はそれっぽいようにしていたり、ミスがある可能性があります。
+            最後のほうは仮想のものも入れています。
+
+            <h3>JR西日本521系100番台 / ワンマン普通七尾行 1号車</h3>
+            一体型ですが、少し幅が足りません。さらに繋げれば完全再現できます。
+            ちなみに100番台以外の2つに分かれているフルカラーLED搭載521系は、どちらも1枚より大きく2枚より小さいサイズです。
+            <br /><img
+                src="images/led-matrix/ClLocal_Nanao_1.png"
+                alt="ClLocal_Nanao_1"
+            />
+            <img
+                src="images/led-matrix/1798030130405.jpg"
+                width="100%"
+                alt="ClLocal_Nanao_1"
+            />
+
+            <h3>IRいしかわ鉄道521系 / 美川行 2号車</h3>
+            北國花火大会臨時の時に撮ったやつです。このタイプは幅はもっと小さいですがどこまでかわからないのでこれで。
+            <br /><img src="images/led-matrix/Mikawa_2.png" alt="Mikawa_2" />
+            <img
+                src="images/led-matrix/1798030130495.jpg"
+                width="100%"
+                alt="Mikawa_2"
+            />
+
+            <h3>JR西日本223系 / 米原経由姫路方面播州赤穂行</h3>
+            長距離列車（乗り通すには移動が必要）でおなじみ。
+            <br /><img
+                src="images/led-matrix/Maibara-Himeji-BanshuAko_4.png"
+                alt=""
+            />
+            <img
+                src="images/led-matrix/1798030130455.jpg"
+                width="100%"
+                alt=""
+            />
+
+            <h3>北陸鉄道03系03-139F / 北鉄金沢行</h3>
+            よく富山に行ったり福井に行ったりするがなぜか全然乗ってなかった。なお内灘行のほうを撮ってない模様。
+            <br /><img
+                src="images/led-matrix/LocalCl_HokutetsuKanazawa.png"
+                alt=""
+            />
+            <img
+                src="images/led-matrix/1798030130445.jpg"
+                width="100%"
+                alt=""
+            />
+            <br /><img
+                src="images/led-matrix/LocalCl_HokutetsuKanazawa_en.png"
+                alt=""
+            /><img
+                src="images/led-matrix/1798030130425.jpg"
+                width="100%"
+                alt=""
+            />
+
+            <h3>JR東日本キハ100-1 / ポケモントレイン気仙沼号 一ノ関行</h3>
+            キハ100系/110系の3色LEDはちょうどこのサイズです。どうやら16x8のものを並べている感じか？
+            切り替えの動画（のポスト）も置いておきます。速度は適当です。どうしても変更が一瞬でできず流れるように変わります。
+            <br /><img
+                src="images/led-matrix/Rapid-PokemonKesennuma.png"
+                alt="Rapid-PokemonKesennuma"
+            />
+            <img
+                src="images/led-matrix/Reserved_Ichinoseki.png"
+                alt="Reserved_Ichinoseki"
+            />
+
+            <!--<img
+                src="images/led-matrix/1798030130485.jpg"
+                width="100%"
+                alt="Rapid-PokemonKesennuma"
+            />-->
+
+            <blockquote class="twitter-tweet">
+                <p lang="ja" dir="ltr">
+                    切り替えもできるよ！の動画 https://t.co/Zt8mMl7SQ3
+                </p>
+                &mdash; いちはい (@ProjectS31415_1)
+                <a
+                    href="https://x.com/ProjectS31415_1/status/2135643250463482262?ref_src=twsrc%5Etfw"
+                    >December 23, 2026</a
+                >
+            </blockquote>
+            <script
+                async
+                src="https://platform.x.com/widgets.js"
+                charset="utf-8"
+            ></script>
+
+            <h3>仮想 / 新快速（桃帯）福井行 2号車（狭い）</h3>
+            2027年ダイヤ改正でハピラインふくいが新快速を導入するということで記念に。
+            収まるよう調整しています（以降も同じ）。
+            <br /><img
+                src="images/led-matrix/SpecialRapid_Fukui_2_narrow.png"
+                alt=""
+            />
+            <img
+                src="images/led-matrix/1798030130382.jpg"
+                width="100%"
+                alt=""
+            />
+
+            <h3>仮想 / N新快速七尾行 12号車（狭い）</h3>
+            路線記号を追加してみた&長編成を入れてみた。当然のように新快速。
+            <br /><img
+                src="images/led-matrix/NSpecialRapid_Nanao_12_narrow.png"
+                alt=""
+            />
+            <img
+                src="images/led-matrix/1798030130475.jpg"
+                width="100%"
+                alt=""
+            />
+
+            <h3>仮想 / 北陸特快直江津行 20号車（狭い）</h3>
+            文字はソフトの文字生成（MSゴシック）そのままなので変ですが、それは置いといてトンデモ列車です。
+            <br /><img
+                src="images/led-matrix/Hokuriku-SRapid_Naoetsu_20_narrow.png"
+                alt=""
+            />
+            <img
+                src="images/led-matrix/1798030130465.jpg"
+                width="100%"
+                alt=""
+            />
+
+            <h2>おわりに</h2>
+            <p>みんなも遊ぼう！！</p>
         </main>
         <footer><!--/js/common.js で追加される--></footer>
         <script></script>
